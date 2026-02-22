@@ -1,0 +1,182 @@
+@import 'react-image-crop/dist/ReactCrop.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --ucf-gold: 51 95% 65%;
+    --ucf-gold-light: 52 100% 75%;
+    --ucf-gold-dark: 50 90% 50%;
+    --secondary: 30 25% 95%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 30 20% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 51 95% 65%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 88%;
+    --input: 30 15% 92%;
+    --ring: 51 95% 65%;
+    --radius: 0.75rem;
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0% / 0.8), hsl(0 0% 0% / 0.4));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--ucf-gold)), hsl(var(--ucf-gold-light)));
+    --shadow-warm: 0 10px 30px -5px hsl(30 25% 8% / 0.1);
+    --shadow-gold: 0 8px 25px -8px hsl(var(--ucf-gold) / 0.3);
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 30 8% 12%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 30 8% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 47 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 30 8% 15%;
+    --input: 30 8% 15%;
+    --ring: 47 100% 50%;
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0% / 0.9), hsl(0 0% 8% / 0.6));
+    --shadow-warm: 0 10px 30px -5px hsl(0 0% 0% / 0.3);
+    --shadow-gold: 0 8px 25px -8px hsl(var(--ucf-gold) / 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+  .gold-gradient {
+    background: var(--gradient-gold);
+  }
+  .warm-shadow {
+    box-shadow: var(--shadow-warm);
+  }
+  .gold-glow {
+    box-shadow: var(--shadow-gold);
+  }
+  .smooth-transition {
+    transition: var(--transition-smooth);
+  }
+  .bounce-transition {
+    transition: var(--transition-bounce);
+  }
+
+  .ReactCrop {
+    @apply touch-manipulation select-none;
+  }
+  .ReactCrop__crop-selection {
+    @apply touch-manipulation;
+  }
+
+  @media (max-width: 768px) {
+    .ReactCrop__drag-handle {
+      width: 24px !important;
+      height: 24px !important;
+      border: 2px solid #fff !important;
+      background: hsl(var(--ucf-gold)) !important;
+      border-radius: 50% !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+    }
+    .ReactCrop__drag-handle::after {
+      display: none !important;
+    }
+    .ReactCrop__crop-selection {
+      touch-action: manipulation;
+      min-width: 100px !important;
+      min-height: 56px !important;
+    }
+  }
+
+  .developer-image-upload {
+    @apply border-2 border-dashed border-yellow-400 bg-yellow-50/90 backdrop-blur-sm rounded-lg;
+    animation: gentle-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes gentle-pulse {
+    0%, 100% { border-color: hsl(45 100% 60%); }
+    50% { border-color: hsl(45 100% 70%); }
+  }
+
+  .crop-container {
+    @apply relative overflow-hidden rounded-lg;
+    max-width: 100% !important;
+    touch-action: pan-x pan-y;
+  }
+  .crop-container img {
+    @apply block max-w-full h-auto;
+    touch-action: manipulation;
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: confetti-fall 3s linear infinite;
+    top: -10px;
+  }
+}
